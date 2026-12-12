@@ -25,17 +25,23 @@
         document.body.style.textAlign = "left";
       }
 
-      createUnityInstance(document.querySelector("#unity-canvas"), {
-        dataUrl: "Build/ultrakill.data.unityweb",
-        frameworkUrl: "Build/ultrakill.framework.js.unityweb",
-        codeUrl: "Build/ultrakill.wasm.unityweb",
-        streamingAssetsUrl: "StreamingAssets",
-        companyName: "Hakita and Cake Logic",
-        productName: "ULTRAKILL WEB PORT",
-        productVersion: "1.4",
-        // matchWebGLToCanvasSize: false, // Uncomment this to separately control WebGL canvas render size and DOM element size.
-        // devicePixelRatio: 1, // Uncomment this to override low DPI rendering on high DPI displays.
-      });
+      Promise.all([
+  "Build/ultrakill.data.unityweb.part1",
+  "Build/ultrakill.data.unityweb.part2",
+  "Build/ultrakill.data.unityweb.part3",
+  "Build/ultrakill.data.unityweb.part4"
+].map(url => fetch(url).then(res => res.arrayBuffer()))).then(buffers => {
+  const combinedDataUrl = URL.createObjectURL(new Blob(buffers));
+  createUnityInstance(document.querySelector("#unity-canvas"), {
+    dataUrl: combinedDataUrl,
+    frameworkUrl: "Build/ultrakill.framework.js.unityweb",
+    codeUrl: "Build/ultrakill.wasm.unityweb",
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: "Hakita and Cake Logic",
+    productName: "ULTRAKILL WEB PORT",
+    productVersion: "1.4",
+  });
+          });
     </script>
   </body>
 </html>
