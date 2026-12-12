@@ -1,6 +1,9 @@
 {
   "name": "ultrakill-schoolc",
-  "compatibility_date": "2026-12-12",
+  "compatibility_date": "2026-12-11",
+  "build": {
+    "command": "split -b 20M Build/ultrakill.data.unityweb Build/ultrakill.data.unityweb.part && mv Build/ultrakill.data.unityweb.partaa Build/ultrakill.data.unityweb.part1 && mv Build/ultrakill.data.unityweb.partab Build/ultrakill.data.unityweb.part2 && mv Build/ultrakill.data.unityweb.partac Build/ultrakill.data.unityweb.part3 && mv Build/ultrakill.data.unityweb.partad Build/ultrakill.data.unityweb.part4 && rm Build/ultrakill.data.unityweb"
+  },
   "assets": {
     "directory": "."
   }
