@@ -2,9 +2,9 @@
   "name": "ultrakill-schoolc",
   "compatibility_date": "2026-12-11",
   "build": {
-    "command": "if [ -f Build/ultrakill.data.unityweb ]; then split -b 20M Build/ultrakill.data.unityweb Build/ultrakill.data.unityweb.part && mv Build/ultrakill.data.unityweb.partaa Build/ultrakill.data.unityweb.part1 && mv Build/ultrakill.data.unityweb.partab Build/ultrakill.data.unityweb.part2 && mv Build/ultrakill.data.unityweb.partac Build/ultrakill.data.unityweb.part3 && mv Build/ultrakill.data.unityweb.partad Build/ultrakill.data.unityweb.part4 && rm Build/ultrakill.data.unityweb; fi && if [ -f Build/ultrakill.wasm.unityweb ]; then split -b 20M Build/ultrakill.wasm.unityweb Build/ultrakill.wasm.unityweb.part && mv Build/ultrakill.wasm.unityweb.partaa Build/ultrakill.wasm.unityweb.part1 && mv Build/ultrakill.wasm.unityweb.partab Build/ultrakill.wasm.unityweb.part2 && mv Build/ultrakill.wasm.unityweb.partac Build/ultrakill.wasm.unityweb.part3 && rm Build/ultrakill.wasm.unityweb; fi"
+    "command": "rm -rf dist && mkdir -p dist && cp -r index.html Build images dist/ && ([ -d StreamingAssets ] && cp -r StreamingAssets dist/ || true) && split -b 20M dist/Build/ultrakill.data.unityweb dist/Build/ultrakill.data.unityweb.part && mv dist/Build/ultrakill.data.unityweb.partaa dist/Build/ultrakill.data.unityweb.part1 && mv dist/Build/ultrakill.data.unityweb.partab dist/Build/ultrakill.data.unityweb.part2 && mv dist/Build/ultrakill.data.unityweb.partac dist/Build/ultrakill.data.unityweb.part3 && mv dist/Build/ultrakill.data.unityweb.partad dist/Build/ultrakill.data.unityweb.part4 && rm dist/Build/ultrakill.data.unityweb && split -b 20M dist/Build/ultrakill.wasm.unityweb dist/Build/ultrakill.wasm.unityweb.part && mv dist/Build/ultrakill.wasm.unityweb.partaa dist/Build/ultrakill.wasm.unityweb.part1 && mv dist/Build/ultrakill.wasm.unityweb.partab dist/Build/ultrakill.wasm.unityweb.part2 && mv dist/Build/ultrakill.wasm.unityweb.partac dist/Build/ultrakill.wasm.unityweb.part3 && rm dist/Build/ultrakill.wasm.unityweb"
   },
   "assets": {
-    "directory": "."
+    "directory": "./dist"
   }
 }
